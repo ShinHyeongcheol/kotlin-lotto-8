@@ -29,16 +29,21 @@ fun readPurchaseAmount(): Int {
     while (true) {
         try {
             println("구입금액을 입력해 주세요.")
-            val input = readLine().toInt()
-            validatePurchaseAmount(input)
-            return input
+            val input = readLine()
+            requireNotNull(input) { "[ERROR] 입력이 비어있습니다." }
+            val amount = input.toInt()
+            validatePurchaseAmount(amount)
+            return amount
         } catch (e: IllegalArgumentException) {
-            println(e.message)
+            println("[ERROR] 잘못된 입력입니다.")
+        } catch (e: NumberFormatException) {
+            println("[ERROR] 숫자 형식이 올바르지 않습니다.")
         }
     }
 }
 
 fun validatePurchaseAmount(amount: Int) {
+    require(amount > 0) { "[ERROR] 구입 금액은 0보다 커야 합니다." }
     require(amount % 1000 == 0) { "[ERROR] 1,000원 단위로 입력해야 합니다." }
 }
 
@@ -47,11 +52,14 @@ fun readWinningNumbers(): List<Int> {
         try {
             println("당첨 번호를 입력해 주세요.")
             val input = readLine()
+            requireNotNull(input) { "[ERROR] 입력이 비어있습니다." }
             val numbers = input.split(",").map { it.trim().toInt() }
             validateWinningNumbers(numbers)
             return numbers
         } catch (e: IllegalArgumentException) {
-            println(e.message)
+            println("[ERROR] 잘못된 입력입니다.")
+        } catch (e: NumberFormatException) {
+            println("[ERROR] 숫자 형식이 올바르지 않습니다.")
         }
     }
 }
@@ -66,11 +74,15 @@ fun readBonusNumber(winningNumbers: List<Int>): Int {
     while (true) {
         try {
             println("보너스 번호를 입력해주세요.")
-            val input = readLine().toInt()
-            validateBonusNumber(input, winningNumbers)
-            return input
+            val input = readLine()
+            requireNotNull(input) { "[ERROR] 입력이 비어있습니다." }
+            val bonusNumber = input.toInt()
+            validateBonusNumber(bonusNumber, winningNumbers)
+            return bonusNumber
         } catch (e: IllegalArgumentException) {
-            println(e.message)
+            println("[ERROR] 잘못된 입력입니다.")
+        } catch (e: NumberFormatException) {
+            println("[ERROR] 숫자 형식이 올바르지 않습니다.")
         }
     }
 }
