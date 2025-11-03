@@ -42,9 +42,73 @@ class ApplicationTest : NsTest() {
     }
 
     @Test
-    fun `예외 테스트`() {
+    fun `구입 금액이 숫자 형식이 아닌 경우`() {
         assertSimpleTest {
             runException("1000j")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `구입 금액이 0 이하인 경우`() {
+        assertSimpleTest {
+            runException("0")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `구입 금액이 음수인 경우`() {
+        assertSimpleTest {
+            runException("-1000")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `구입 금액이 1000원 단위가 아닌 경우`() {
+        assertSimpleTest {
+            runException("1500")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `당첨 번호가 6개가 아닌 경우`() {
+        assertSimpleTest {
+            runException("1000", "1,2,3,4,5")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `당첨 번호가 범위를 벗어난 경우`() {
+        assertSimpleTest {
+            runException("1000", "1,2,3,4,5,46")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `당첨 번호에 중복이 있는 경우`() {
+        assertSimpleTest {
+            runException("1000", "1,2,3,4,5,5")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `보너스 번호가 범위를 벗어난 경우`() {
+        assertSimpleTest {
+            runException("1000", "1,2,3,4,5,6", "46")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `보너스 번호가 당첨 번호와 중복인 경우`() {
+        assertSimpleTest {
+            runException("1000", "1,2,3,4,5,6", "6")
             assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
