@@ -5,10 +5,6 @@ class Lotto(private val numbers: List<Int>) {
         require(numbers.size == 6) { "[ERROR] 로또 번호는 6개여야 합니다." }
     }
 
-    fun getNumbers(): List<Int> {
-        return numbers
-    }
-
     fun countMatchNumbers(winningNumbers: List<Int>): Int {
         return numbers.intersect(winningNumbers.toSet()).size
     }
