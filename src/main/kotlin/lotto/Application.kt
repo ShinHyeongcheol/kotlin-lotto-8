@@ -3,6 +3,15 @@ package lotto
 import camp.nextstep.edu.missionutils.Console.readLine
 import camp.nextstep.edu.missionutils.Randoms
 
+enum class LottoRank(val prize: Int) {
+    FIRST(2_000_000_000),
+    SECOND(30_000_000),
+    THIRD(1_500_000),
+    FOURTH(50_000),
+    FIFTH(5_000),
+    NONE(0),
+}
+
 fun main() {
     // TODO: 프로그램 구현
     println("구입금액을 입력해 주세요.")
