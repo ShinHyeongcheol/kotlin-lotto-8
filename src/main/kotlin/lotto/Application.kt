@@ -13,21 +13,71 @@ enum class LottoRank(val prize: Int) {
 }
 
 fun main() {
-    println("구입금액을 입력해 주세요.")
-    val amount = readLine().toInt()
+    val amount = readPurchaseAmount()
     val price = 1000
     val lottoCnt = buyLotto(amount, price)
     val lottoTickets = generateLottoTickets(lottoCnt)
 
-    println("당첨 번호를 입력해 주세요.")
-    val winningNum = readLine()
-    val numList = winningNum.split(",").map { it.toInt() }
+    val winningNumbers = readWinningNumbers()
+    val bonusNum = readBonusNumber(winningNumbers)
 
-    println("보너스 번호를 입력해주세요.")
-    val bonusNum = readLine().toInt()
-
-    val results = checkWinningResults(lottoTickets, numList, bonusNum)
+    val results = checkWinningResults(lottoTickets, winningNumbers, bonusNum)
     printWinningStatistics(results, amount)
+}
+
+fun readPurchaseAmount(): Int {
+    while (true) {
+        try {
+            println("구입금액을 입력해 주세요.")
+            val input = readLine().toInt()
+            validatePurchaseAmount(input)
+            return input
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        }
+    }
+}
+
+fun validatePurchaseAmount(amount: Int) {
+    require(amount % 1000 == 0) { "[ERROR] 1,000원 단위로 입력해야 합니다." }
+}
+
+fun readWinningNumbers(): List<Int> {
+    while (true) {
+        try {
+            println("당첨 번호를 입력해 주세요.")
+            val input = readLine()
+            val numbers = input.split(",").map { it.trim().toInt() }
+            validateWinningNumbers(numbers)
+            return numbers
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        }
+    }
+}
+
+fun validateWinningNumbers(numbers: List<Int>) {
+    require(numbers.size == 6) { "[ERROR] 로또 번호는 6개여야 합니다." }
+    require(numbers.all { it in 1..45 }) { "[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다." }
+    require(numbers.size == numbers.distinct().size) { "[ERROR] 로또 번호에 중복된 숫자가 있습니다." }
+}
+
+fun readBonusNumber(winningNumbers: List<Int>): Int {
+    while (true) {
+        try {
+            println("보너스 번호를 입력해주세요.")
+            val input = readLine().toInt()
+            validateBonusNumber(input, winningNumbers)
+            return input
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        }
+    }
+}
+
+fun validateBonusNumber(bonusNumber: Int, winningNumbers: List<Int>) {
+    require(bonusNumber in 1..45) { "[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다." }
+    require(bonusNumber !in winningNumbers) { "[ERROR] 당첨 번호에 보너스 번호가 있습니다." }
 }
 
 fun buyLotto(amount: Int, price: Int): Int {
