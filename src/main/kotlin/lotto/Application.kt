@@ -1,5 +1,34 @@
 package lotto
 
+import camp.nextstep.edu.missionutils.Console.readLine
+import camp.nextstep.edu.missionutils.Randoms
+
 fun main() {
     // TODO: 프로그램 구현
+    println("구입금액을 입력해 주세요.")
+    val amount = readLine().toInt()
+    val price = 1000
+    val lottoCnt = buyLotto(amount, price)
+    val lottoTickets = generateLottoTickets(lottoCnt)
+}
+
+fun buyLotto(amount: Int, price: Int): Int {
+    return amount / price
+}
+
+fun pickLottoNumbers(): Lotto {
+    return Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6).sorted())
+}
+
+fun generateLottoTickets(count: Int): List<Lotto> {
+    println("${count}개를 구매했습니다.")
+    val lottoTickets = mutableListOf<Lotto>()
+
+    repeat(count) {
+        val lotto = pickLottoNumbers()
+        println(lotto.toString())
+        lottoTickets.add(lotto)
+    }
+
+    return lottoTickets
 }
