@@ -10,6 +10,13 @@ fun main() {
     val price = 1000
     val lottoCnt = buyLotto(amount, price)
     val lottoTickets = generateLottoTickets(lottoCnt)
+
+    println("당첨 번호를 입력해 주세요.")
+    val winningNum = readLine()
+    val numList = winningNum.split(",").map { it.toInt() }
+
+    println("보너스 번호를 입력해주세요.")
+    val bonusNum = readLine().toInt()
 }
 
 fun buyLotto(amount: Int, price: Int): Int {
