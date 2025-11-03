@@ -27,6 +27,7 @@ fun main() {
     val bonusNum = readLine().toInt()
 
     val results = checkWinningResults(lottoTickets, numList, bonusNum)
+    printWinningStatistics(results, amount)
 }
 
 fun buyLotto(amount: Int, price: Int): Int {
@@ -74,4 +75,37 @@ fun determineLottoRank(lotto: Lotto, winningNumbers: List<Int>, bonusNumber: Int
         matchCount == 3 -> 4
         else -> 5
     }
+}
+
+fun printWinningStatistics(results: List<Int>, purchaseAmount: Int) {
+    println("당첨 통계")
+    println("---")
+    printMatchResults(results)
+    val totalPrize = calculateTotalEarnings(results)
+    printTotalReturnRate(totalPrize, purchaseAmount)
+}
+
+fun printMatchResults(results: List<Int>) {
+    println("3개 일치 (${LottoRank.FIFTH.prize.formatPrice()}원) - ${results[4]}개")
+    println("4개 일치 (${LottoRank.FOURTH.prize.formatPrice()}원) - ${results[3]}개")
+    println("5개 일치 (${LottoRank.THIRD.prize.formatPrice()}원) - ${results[2]}개")
+    println("5개 일치, 보너스 볼 일치 (${LottoRank.SECOND.prize.formatPrice()}원) - ${results[1]}개")
+    println("6개 일치 (${LottoRank.FIRST.prize.formatPrice()}원) - ${results[0]}개")
+}
+
+fun Int.formatPrice(): String {
+    return String.format("%,d", this)
+}
+
+fun calculateTotalEarnings(results: List<Int>): Long {
+    return (results[0] * LottoRank.FIRST.prize.toLong()) +
+           (results[1] * LottoRank.SECOND.prize.toLong()) +
+           (results[2] * LottoRank.THIRD.prize.toLong()) +
+           (results[3] * LottoRank.FOURTH.prize.toLong()) +
+           (results[4] * LottoRank.FIFTH.prize.toLong())
+}
+
+fun printTotalReturnRate(totalEarnings: Long, purchaseAmount: Int) {
+    val returnRate = (totalEarnings.toDouble() / purchaseAmount) * 100
+    println("총 수익률은 ${String.format("%.1f", returnRate)}%입니다.")
 }
