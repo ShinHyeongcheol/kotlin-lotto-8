@@ -55,25 +55,21 @@ fun checkWinningResults(lottoTickets: List<Lotto>, winningNumbers: List<Int>, bo
     val results = mutableListOf(0, 0, 0, 0, 0, 0)
     
     lottoTickets.forEach { lotto ->
-        val rank = determineLottoRank(lotto, winningNumbers, bonusNumber)
-        results[rank]++
+        val rank = lotto.determineRank(winningNumbers, bonusNumber)
+        results[rankToIndex(rank)]++
     }
     
     return results
 }
 
-fun determineLottoRank(lotto: Lotto, winningNumbers: List<Int>, bonusNumber: Int): Int {
-    val lottoNumbers = lotto.getNumbers()
-    val matchCount = lottoNumbers.intersect(winningNumbers.toSet()).size
-    val hasBonus = lottoNumbers.contains(bonusNumber)
-    
-    return when {
-        matchCount == 6 -> 0
-        matchCount == 5 && hasBonus -> 1
-        matchCount == 5 -> 2
-        matchCount == 4 -> 3
-        matchCount == 3 -> 4
-        else -> 5
+fun rankToIndex(rank: LottoRank): Int {
+    return when (rank) {
+        LottoRank.FIRST -> 0
+        LottoRank.SECOND -> 1
+        LottoRank.THIRD -> 2
+        LottoRank.FOURTH -> 3
+        LottoRank.FIFTH -> 4
+        LottoRank.NONE -> 5
     }
 }
 
